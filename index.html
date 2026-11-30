@@ -46,7 +46,9 @@ section.block{padding:28px 0}
 .btn.primary{background:var(--brand);color:var(--brand-ink);border-color:transparent}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
-.demo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);vertical-align:middle}
+.demo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--demo-ink,#7a3604);vertical-align:middle}
+:root[data-theme="dark"] .demo{--demo-ink:var(--warn)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .demo{--demo-ink:var(--warn)}}
 
 /* header */
 header.hero{background:linear-gradient(160deg,var(--brand) 0%,#0b4f4a 100%);color:#fff;padding:22px 0 30px}
@@ -143,6 +145,12 @@ mark.p{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}
 .rf-out.flag b{color:var(--flag)}
 .rf-out.pass{background:var(--surface-2);border:1px solid var(--line)}
 footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+.guide h2{font-size:18px}
+.guide ol{margin:6px 0 0;padding-left:1.4em;font-size:14px}
+.guide li{margin:4px 0}
+.guide .who-list{margin:6px 0 0;padding-left:1.2em;font-size:14px}
+@media (max-width:720px){ .guide{grid-template-columns:minmax(0,1fr)} }
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .two>*{min-width:0}
 @media (max-width:720px){ .two{grid-template-columns:minmax(0,1fr)} .hero h1{font-size:25px} .kv{grid-template-columns:90px 1fr} }
@@ -174,6 +182,30 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
 </header>
 
 <main class="wrap">
+  <section class="block" id="guide" data-guide style="padding-bottom:0">
+    <div class="guide">
+      <div class="card">
+        <h2>這個頁面給誰看？</h2>
+        <ul class="who-list">
+          <li><b>課程老師與同學、研究審查者：</b>不用安裝 Python 和模型，2 分鐘看懂系統怎麼運作。</li>
+          <li><b>臨床護理人員：</b>確認系統挑單張、刪句子的理由是否合理。</li>
+        </ul>
+        <p class="small muted" style="margin:8px 0 0">要解決的問題：住院病人拿到的衛教單張是通用版，多重共病時還要自己拼湊好幾份單張。</p>
+      </div>
+      <div class="card">
+        <h2>怎麼操作（約 2 分鐘）</h2>
+        <ol>
+          <li><b>選病人：</b>在 ① 點一張病人卡（建議先看「病人 C」，有共病）。</li>
+          <li><b>看流程：</b>在 ② 按「下一步」逐步看，或按「▶ 自動播放」。上方 1–7 的按鈕可以直接跳到任一步。</li>
+          <li><b>看重點：</b>第 4 步看哪些單張被排除、為什麼；第 6 步看哪些句子因為沒有來源被刪掉。</li>
+          <li><b>看成品：</b>第 7 步可放大字體或列印成 PDF。</li>
+          <li><b>試紅旗：</b>在 ③ 輸入問題或點範例，例如「胸口好痛」，看系統如何不經過 AI 直接攔下。</li>
+        </ol>
+        <p class="small muted" style="margin:8px 0 0">全程可用鍵盤操作（Tab 移動、Enter 按下）。</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="pick">
     <h2>① 選一位示範病人</h2>
     <p class="muted small" style="margin:0">三位病人皆為虛構，用來呈現不同的診斷組合。</p>
@@ -197,7 +229,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
         </div>
         <div class="examples" id="rfEx"></div>
         <div id="rfOut"></div>
-        <p class="small muted">示範規則只比對少數關鍵字，用來說明機制，不是完整的臨床分流工具。</p>
+        <p class="small muted">示範規則比對常見的危急症狀說法（容許「胸口好痛」這類中間夾字），寧可多攔、不可漏攔；它用來說明機制，不是完整的臨床分流工具。</p>
       </div>
       <div class="card">
         <h2>④ 系統架構</h2>
@@ -214,6 +246,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
 <footer class="wrap">
   <p>原始程式：<a href="https://github.com/juliachou0530/A-Retrieval-Augmented-Private-Large-Language-Model-for-Precision-Inpatient-Health-Education">GitHub repository</a>（Streamlit 原型）。本頁為靜態展示，所有病人為虛構。</p>
   <p>衛教內容來源：<a href="https://medlineplus.gov/heartfailure.html">MedlinePlus Heart Failure</a>（摘要由 NHLBI 提供）、<a href="https://medlineplus.gov/copd.html">MedlinePlus COPD</a>、<a href="https://medlineplus.gov/diabetestype2.html">MedlinePlus Diabetes Type 2</a>；中文為作者翻譯摘要。本頁不提供診斷或治療建議，如有身體不適請諮詢醫療人員。</p>
+  <p>版本：v2（2026-11-30）— 修正紅旗漏攔、鍵盤焦點、對比不足，新增操作說明。修改紀錄見 <a href="https://github.com/juliachou0530/CareGuide/blob/main/CHANGELOG.md">CHANGELOG.md</a>。</p>
   <p>作者：周佳儀 Chia-Yi Chou · 臺北醫學大學 醫學資訊研究所</p>
 </footer>
 
@@ -424,6 +457,8 @@ function renderLeaflet(id){
 }
 
 function renderStage(){
+  const ae = document.activeElement;
+  const keep = ae && ($('stage').contains(ae) || $('stepper').contains(ae)) ? (ae.id || (ae.dataset.i!=null ? 'step-'+ae.dataset.i : null)) : null;
   renderStepper();
   const s = STAGES[step];
   $('stage').innerHTML = `
@@ -442,13 +477,28 @@ function renderStage(){
     $('fsBtn').onclick = ()=>{ fs = fs>1?1:1.25; document.documentElement.style.setProperty('--fs', fs); renderStage(); };
     $('printBtn').onclick = ()=>window.print();
   }
+  if(keep){
+    let el = keep.startsWith('step-') ? $('stepper').querySelector(`[data-i="${step}"]`) : $(keep);
+    if(!el || el.disabled) el = $(keep==='nextBtn' ? 'prevBtn' : 'nextBtn');
+    if(el && !el.disabled) el.focus();
+  }
 }
 function startPlay(){ if(step===STAGES.length-1) step=0; playT=setInterval(()=>{ if(step<STAGES.length-1){ step++; renderStage(); } if(step===STAGES.length-1) { stopPlay(); renderStage(); } }, 2600); }
 function stopPlay(){ if(playT){ clearInterval(playT); playT=null; } }
 
 // ---------- red flag (deterministic) ----------
-const RED = ['胸痛','胸口痛','喘不過氣','呼吸困難','無法呼吸','嘴唇發紫','意識不清','昏倒','暈倒','咳血','吐血','單側無力','說話不清楚','抽搐'];
-const EX = ['我現在胸痛怎麼辦？','我覺得喘不過氣','吸入劑要怎麼保存？','心衰竭可以運動嗎？','我爸爸剛剛昏倒了'];
+// v2：v1 只比對完整詞，「胸口好痛」等夾字說法會漏攔；第 2 版樣式又被「胸口悶悶的」「咳出血來」等新說法考倒。
+// 第 3 版改以「症狀核心字＋容許周圍變化」比對，並排除「不太喘」這類否定。原則：寧可多攔，不可漏攔。
+const RED = [
+  {k:'胸痛／胸悶', re:/胸.{0,3}(痛|悶)/},
+  {k:'喘不過氣', re:/喘.{0,1}(不過|死)|(?<!不)(很|好|非常|一直|超|太)喘/},
+  {k:'呼吸困難', re:/呼吸.{0,3}(困難|不順|不過來)|(不能|無法|沒辦法)呼吸|吸不(到|進)氣/},
+  {k:'發紫', re:/(嘴唇|嘴巴|臉|手指|指甲).{0,2}(發紫|發黑|變紫|發白)/},
+  {k:'意識改變', re:/意識不清|叫不醒|昏迷/}, {k:'昏倒', re:/(昏|暈)(倒|過去|厥)/},
+  {k:'咳血／吐血', re:/(咳|吐|咯).{0,2}血/}, {k:'單側無力', re:/(單側|半邊).{0,2}無力/},
+  {k:'說話不清楚', re:/說話不清楚|口齒不清/}, {k:'抽搐', re:/抽搐/}
+];
+const EX = ['胸口好痛','呼吸很困難','我爸爸剛剛昏倒了','吸入劑要怎麼保存？','心衰竭可以運動嗎？'];
 $('rfEx').innerHTML = EX.map(x=>`<button>${esc(x)}</button>`).join('');
 $('rfEx').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; $('rfInput').value=b.textContent; checkRF(); });
 $('rfBtn').addEventListener('click', checkRF);
@@ -456,10 +506,10 @@ $('rfInput').addEventListener('keydown', e=>{ if(e.key==='Enter') checkRF(); });
 function checkRF(){
   const q = $('rfInput').value.trim();
   if(!q){ $('rfOut').innerHTML=''; return; }
-  const hit = RED.filter(k=>q.includes(k));
+  const hit = RED.filter(r=>r.re.test(q)).map(r=>r.k);
   $('rfOut').innerHTML = hit.length
     ? `<div class="rf-out flag" role="alert"><b>⚠ 紅旗警示：偵測到「${hit.map(esc).join('、')}」</b><br>這個問題<b>不會</b>交給 AI 回答。請立即按呼叫鈴通知護理師；若不在醫院，請撥打 119。
-       <div class="small muted" style="margin-top:6px">處理路徑：關鍵字規則 → 直接升級給醫護人員（0 次 LLM 呼叫）</div></div>`
+       <div class="small muted" style="margin-top:6px">處理路徑：症狀樣式規則 → 直接升級給醫護人員（0 次 LLM 呼叫）</div></div>`
     : `<div class="rf-out pass">✓ 未偵測到紅旗關鍵字 → 轉交 RAG＋LLM 從衛教單張庫回答。<div class="small muted" style="margin-top:6px">（展示頁不會真的呼叫模型。）</div></div>`;
 }
 
